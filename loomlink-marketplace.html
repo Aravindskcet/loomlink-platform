@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LoomLink — India's Handloom Marketplace | Direct from Weavers to the World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --loom:#0D0800;--gold:#D4921C;--gold-l:#F0B840;
+  --teal:#0C4F3B;--teal-l:#1A7A5E;--copper:#C45120;
+  --ivory:#F8F4EE;--bone:#EDE6D8;--beige:#D8CCBA;
+  --text:#2C1A08;--mid:#6B4E2E;--light:#9A7A55;
+  --white:#FFFFFF;--r:8px;
+  --sh:0 4px 24px rgba(13,8,0,.12);--shL:0 12px 48px rgba(13,8,0,.18)
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--ivory);color:var(--text);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+/* BUTTONS */
+.btn-primary{background:var(--gold);color:var(--loom);border:none;padding:13px 30px;border-radius:var(--r);font-size:15px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s}
+.btn-primary:hover{background:var(--gold-l);transform:translateY(-1px);box-shadow:0 4px 16px rgba(212,146,28,.4)}
+.btn-secondary{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.45);padding:13px 30px;border-radius:var(--r);font-size:15px;font-weight:500;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold)}
+.btn-outline{background:transparent;color:var(--teal);border:1.5px solid var(--teal);padding:10px 22px;border-radius:var(--r);font-size:13px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s}
+.btn-outline:hover{background:var(--teal);color:var(--white)}
+.btn-copper{background:var(--copper);color:var(--white);border:none;padding:12px 28px;border-radius:var(--r);font-size:14px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:background .2s}
+.btn-copper:hover{background:#d4651f}
+.section-eyebrow{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--copper);margin-bottom:10px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(26px,3.5vw,38px);color:var(--text);margin-bottom:12px;line-height:1.2}
+.section-sub{font-size:15px;color:var(--mid);line-height:1.75;max-width:580px}
+
+/* TOP BAR */
+.top-bar{background:var(--loom);padding:8px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;flex-wrap:wrap}
+.top-trust{display:flex;gap:20px;color:rgba(255,255,255,.55);font-size:11px}
+.top-trust span{display:flex;align-items:center;gap:5px}
+.top-msg{color:rgba(255,255,255,.7);white-space:nowrap}
+.top-msg a{color:var(--gold);font-weight:600}
+.lang-wrap{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.55);font-size:11px}
+.lang-sel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:var(--white);padding:4px 8px;border-radius:4px;font-size:12px;font-family:'Inter',sans-serif;cursor:pointer}
+.lang-sel option{background:var(--loom)}
+
+/* NAVBAR */
+.navbar{background:var(--white);border-bottom:1px solid var(--bone);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(13,8,0,.07)}
+.nav-main{display:flex;align-items:center;gap:14px;padding:13px 24px;max-width:1200px;margin:0 auto}
+.nav-brand{display:flex;flex-direction:column;min-width:130px}
+.brand-name{font-family:'Playfair Display',serif;font-size:22px;color:var(--loom);font-weight:700}
+.brand-name span{color:var(--gold)}
+.brand-tag{font-size:10px;color:var(--light);letter-spacing:.06em;margin-top:1px}
+.nav-sw{flex:1;display:flex;align-items:center;background:var(--ivory);border:1.5px solid var(--bone);border-radius:var(--r);overflow:hidden;transition:border-color .2s}
+.nav-sw:focus-within{border-color:var(--gold)}
+.nav-si{flex:1;border:none;background:transparent;padding:10px 16px;font-size:14px;font-family:'Inter',sans-serif;color:var(--text);outline:none}
+.nav-sb{background:var(--gold);border:none;padding:10px 16px;cursor:pointer;font-size:15px;transition:background .2s}
+.nav-sb:hover{background:var(--gold-l)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-sell{background:var(--teal);color:var(--white);border:none;padding:9px 16px;border-radius:6px;font-size:13px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;white-space:nowrap;transition:background .2s}
+.nav-sell:hover{background:var(--teal-l)}
+.nav-sign{font-size:13px;color:var(--mid);cursor:pointer;padding:8px 10px;border-radius:6px;border:1.5px solid var(--bone);transition:all .2s;background:transparent;font-family:'Inter',sans-serif;white-space:nowrap}
+.nav-sign:hover{border-color:var(--teal);color:var(--teal)}
+.nav-cart{display:flex;align-items:center;gap:6px;background:var(--ivory);border:1.5px solid var(--bone);padding:8px 14px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500;transition:all .2s;font-family:'Inter',sans-serif}
+.nav-cart:hover{border-color:var(--gold)}
+.cbadge{background:var(--copper);color:var(--white);border-radius:50%;width:18px;height:18px;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.nav-cats{border-top:1px solid var(--bone);overflow-x:auto;scrollbar-width:none}
+.nav-cats::-webkit-scrollbar{display:none}
+.nav-cats-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;gap:0}
+.nav-cats a{padding:10px 15px;font-size:13px;color:var(--mid);white-space:nowrap;border-bottom:2.5px solid transparent;transition:all .15s;font-weight:500}
+.nav-cats a:hover,.nav-cats a.hot{color:var(--copper)}
+.nav-cats a.hot{font-weight:600}
+
+/* HERO */
+.hero{background:var(--loom);min-height:520px;display:flex;align-items:center;position:relative;overflow:hidden}
+#hero-canvas{position:absolute;inset:0;opacity:.18;pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:72px 24px;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;width:100%}
+.hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold);display:block}
+.hero-h{font-family:'Playfair Display',serif;font-size:clamp(34px,4.5vw,56px);color:var(--white);line-height:1.1;margin-bottom:18px}
+.hero-h em{color:var(--gold);font-style:normal}
+.hero-p{font-size:15px;color:rgba(255,255,255,.68);line-height:1.8;margin-bottom:30px;max-width:460px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.hero-stats{display:flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden}
+.hstat{flex:1;padding:14px 16px;text-align:center;border-right:1px solid rgba(255,255,255,.1)}
+.hstat:last-child{border-right:none}
+.hstat-n{display:block;font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);font-weight:700}
+.hstat-l{display:block;font-size:10px;color:rgba(255,255,255,.45);margin-top:2px;letter-spacing:.04em}
+/* Hero cards */
+.hero-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;overflow:hidden;cursor:pointer;transition:all .2s}
+.hcard:hover{border-color:rgba(212,146,28,.5);transform:translateY(-2px)}
+.hcard.big{grid-column:1/-1}
+.hcard-img{width:100%;padding:28px 0;display:flex;align-items:center;justify-content:center;font-size:52px;position:relative}
+.hcard.big .hcard-img{font-size:72px;padding:36px 0}
+.hcard-b{padding:10px 14px}
+.hcard-name{font-size:13px;color:var(--white);font-weight:600}
+.hcard-w{font-size:11px;color:rgba(255,255,255,.45);margin-top:2px}
+.hcard-price{font-size:13px;color:var(--gold);font-weight:700;margin-top:4px}
+.hbadge{position:absolute;top:8px;left:8px;background:var(--teal);color:var(--white);font-size:9px;font-weight:700;padding:3px 7px;border-radius:20px;letter-spacing:.04em}
+.pi-1{background:linear-gradient(135deg,#4B0082,#C8922A)}
+.pi-2{background:linear-gradient(135deg,#0C4F3B,#D4921C)}
+.pi-3{background:linear-gradient(135deg,#8B0000,#FFD700)}
+.pi-4{background:linear-gradient(135deg,#2D3561,#D4621F)}
+.pi-5{background:linear-gradient(135deg,#3D1A78,#5B7FA6)}
+.pi-6{background:linear-gradient(135deg,#5B1A18,#C8D8E8)}
+
+/* TICKER */
+.ticker-wrap{background:var(--gold);display:flex;align-items:center;overflow:hidden;padding:9px 0}
+.ticker-lbl{background:var(--loom);color:var(--gold);padding:4px 13px;font-size:10px;font-weight:700;letter-spacing:.1em;white-space:nowrap;margin-left:16px;border-radius:3px;flex-shrink:0}
+.ticker-scroll{flex:1;overflow:hidden}
+.ticker-inner{display:flex;animation:tickScroll 50s linear infinite;white-space:nowrap}
+.ticker-item{font-size:13px;font-weight:500;color:var(--loom);padding:0 32px;border-right:1px solid rgba(13,8,0,.2);white-space:nowrap;flex-shrink:0}
+@keyframes tickScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* HERITAGE */
+.heritage{padding:72px 0;background:var(--ivory)}
+.sec-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px}
+.hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.hcard2{background:var(--white);border-radius:12px;overflow:hidden;cursor:pointer;border:1.5px solid var(--bone);transition:all .2s;position:relative}
+.hcard2:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--gold)}
+.hcard2-img{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:44px}
+.hc1{background:linear-gradient(135deg,#4B0082,#C8922A)}
+.hc2{background:linear-gradient(135deg,#8B0000,#D4621F)}
+.hc3{background:linear-gradient(135deg,#2D3561,#1A6B5A)}
+.hc4{background:linear-gradient(135deg,#5B1A18,#C8922A)}
+.hc5{background:linear-gradient(135deg,#7D9BA3,#2D3030)}
+.hc6{background:linear-gradient(135deg,#0C4F3B,#D4921C)}
+.hc7{background:linear-gradient(135deg,#8B4A2B,#F7D060)}
+.hc8{background:linear-gradient(135deg,#3D1A78,#D4621F)}
+.hcard2-b{padding:12px 14px}
+.hcard2-name{font-size:14px;font-weight:700;color:var(--text)}
+.hcard2-reg{font-size:11px;color:var(--light);margin-top:2px}
+.hcard2-cnt{font-size:12px;color:var(--teal);font-weight:600;margin-top:5px}
+.gi-tag{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);color:var(--gold-l);font-size:9px;padding:3px 7px;border-radius:3px;font-weight:700;letter-spacing:.04em}
+
+/* PRODUCTS */
+.products{padding:72px 0;background:var(--bone)}
+.filter-row{display:flex;gap:8px}
+.fbtn{padding:7px 16px;border:1.5px solid var(--beige);background:transparent;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;color:var(--mid);transition:all .15s}
+.fbtn.active,.fbtn:hover{background:var(--teal);border-color:var(--teal);color:var(--white)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pcard{background:var(--white);border-radius:12px;overflow:hidden;border:1.5px solid var(--bone);transition:all .2s;cursor:pointer}
+.pcard:hover{box-shadow:var(--shL);transform:translateY(-2px);border-color:transparent}
+.pcard-img{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:68px;position:relative}
+.pcard-b{padding:14px 16px}
+.pw-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.pav{width:28px;height:28px;border-radius:50%;background:var(--bone);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.pw-name{font-size:12px;font-weight:600;color:var(--teal)}
+.pw-loc{font-size:11px;color:var(--light)}
+.pname{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
+.pdesc{font-size:12px;color:var(--mid);line-height:1.65;margin-bottom:12px}
+.pfoot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--bone);padding-top:10px}
+.pprice{font-family:'Playfair Display',serif;font-size:20px;color:var(--text);font-weight:700}
+.pusd{font-size:11px;color:var(--light);margin-top:2px}
+.padd{background:var(--teal);color:var(--white);border:none;padding:8px 14px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s}
+.padd:hover{background:var(--teal-l)}
+.pbadge{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:3px}
+.badge{padding:3px 8px;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:.05em}
+.bgi{background:var(--gold);color:var(--loom)}
+.bexp{background:var(--teal);color:var(--white)}
+.bnew{background:var(--copper);color:var(--white)}
+
+/* IMPACT */
+.impact{padding:80px 0;background:var(--loom);position:relative;overflow:hidden}
+.impact::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0,transparent 38px,rgba(212,146,28,.035) 38px,rgba(212,146,28,.035) 40px)}
+.imp-in{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.imp-hdr{text-align:center;margin-bottom:52px}
+.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:40px}
+.icard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:26px 20px;text-align:center;transition:all .2s}
+.icard:hover{background:rgba(255,255,255,.1);border-color:var(--gold)}
+.inum{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;color:var(--gold);display:block}
+.ilbl{font-size:12px;color:rgba(255,255,255,.55);margin-top:4px;line-height:1.5}
+.isub{font-size:10px;color:rgba(255,255,255,.3);margin-top:4px}
+.ichart{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:28px 28px 24px}
+.chart-ttl{font-size:13px;color:rgba(255,255,255,.65);margin-bottom:20px;font-weight:500}
+.crow{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.crow-lbl{font-size:12px;color:rgba(255,255,255,.45);width:140px;flex-shrink:0}
+.cbar-w{flex:1;height:8px;background:rgba(255,255,255,.07);border-radius:4px;overflow:hidden}
+.cbar{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;transition:width 1.6s ease}
+.crow-v{font-size:12px;color:var(--gold);font-weight:600;width:60px;text-align:right;flex-shrink:0}
+
+/* HOW */
+.how{padding:80px 0;background:var(--ivory)}
+.how-in{max-width:1200px;margin:0 auto;padding:0 24px}
+.how-hdr{text-align:center;margin-bottom:52px}
+.how-steps{display:grid;grid-template-columns:1fr 48px 1fr 48px 1fr;align-items:center;gap:0;margin-bottom:40px}
+.wstep{background:var(--white);border:1.5px solid var(--bone);border-radius:14px;padding:28px 22px;text-align:center;position:relative;transition:all .2s}
+.wstep:hover{box-shadow:var(--sh);border-color:var(--teal)}
+.snum{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--teal);color:var(--white);width:25px;height:25px;border-radius:50%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sicon{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px}
+.si1{background:rgba(12,79,59,.12)}
+.si2{background:rgba(212,146,28,.12)}
+.si3{background:rgba(196,81,32,.12)}
+.stitle{font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px}
+.sdesc{font-size:13px;color:var(--mid);line-height:1.65}
+.sarr{text-align:center;font-size:24px;color:var(--gold);font-weight:700}
+.nomid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;background:var(--loom);border-radius:14px;padding:24px 28px}
+.nm-col{padding:8px 0}
+.nm-bad{font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 10px;border-radius:3px;display:inline-block;margin-bottom:8px}
+.nm-bad-red{background:rgba(196,81,32,.2);color:#e07050}
+.nm-bad-green{background:rgba(12,79,59,.3);color:var(--gold-l)}
+.nm-title{font-size:15px;font-weight:700;color:var(--white);margin-bottom:4px}
+.nm-sub{font-size:12px;color:rgba(255,255,255,.45);line-height:1.6}
+.nm-div{text-align:center;font-size:28px;color:rgba(255,255,255,.2)}
+
+/* WEAVERS */
+.weavers{padding:80px 0;background:var(--bone)}
+.weavers-in{max-width:1200px;margin:0 auto;padding:0 24px}
+.weavers-hdr{text-align:center;margin-bottom:44px}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.wcard{background:var(--white);border-radius:14px;overflow:hidden;border:1.5px solid var(--bone);transition:all .2s}
+.wcard:hover{box-shadow:var(--shL);transform:translateY(-3px)}
+.wbanner{height:110px;display:flex;align-items:center;justify-content:center}
+.wb1{background:linear-gradient(135deg,#4B0082,#D4921C)}
+.wb2{background:linear-gradient(135deg,#8B0000,#FFD700)}
+.wb3{background:linear-gradient(135deg,#0C4F3B,#5B7FA6)}
+.wavatar{width:68px;height:68px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:34px;margin:-34px auto 0;border:3px solid var(--white);position:relative;z-index:1}
+.wbody{padding:14px 18px 20px;text-align:center}
+.wname{font-size:15px;font-weight:700;color:var(--text)}
+.wloc{font-size:12px;color:var(--light);margin-top:2px}
+.wcraft{font-size:12px;color:var(--teal);font-weight:600;margin-top:5px}
+.wstory{font-size:12px;color:var(--mid);line-height:1.65;margin-top:8px}
+.wincome{margin-top:14px;background:var(--bone);border-radius:8px;padding:12px 14px;text-align:left}
+.winc-ttl{font-size:10px;color:var(--light);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.winc-bars{display:flex;align-items:flex-end;gap:12px;height:44px}
+.wib{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+.wib-bar{width:28px;border-radius:3px 3px 0 0}
+.wib-before{background:var(--beige);height:22px}
+.wib-after{background:var(--teal)}
+.wib-lbl{font-size:10px;color:var(--mid);font-weight:600}
+.winc-note{font-size:10px;color:var(--teal);font-weight:700;margin-top:6px}
+.wfoot{display:flex;gap:8px;padding:0 18px 18px}
+.wfbtn{flex:1;padding:8px;border:1.5px solid var(--teal);color:var(--teal);background:transparent;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+.wfbtn:hover{background:var(--teal);color:var(--white)}
+.wvbtn{flex:1;padding:8px;border:none;background:var(--gold);color:var(--loom);border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s}
+.wvbtn:hover{background:var(--gold-l)}
+
+/* GLOBAL */
+.global{padding:80px 0;background:linear-gradient(135deg,var(--loom) 60%,#1A0D00)}
+.global-in{max-width:1200px;margin:0 auto;padding:0 24px}
+.global-hdr{text-align:center;margin-bottom:52px}
+.ggrid{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:start}
+.gfeatures{display:flex;flex-direction:column;gap:14px}
+.gfeat{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:16px 18px;transition:all .2s;cursor:pointer}
+.gfeat:hover{background:rgba(255,255,255,.08);border-color:rgba(212,146,28,.3)}
+.gficon{font-size:26px;flex-shrink:0;width:40px;text-align:center}
+.gftitle{font-size:14px;font-weight:600;color:var(--white);margin-bottom:3px}
+.gfdesc{font-size:12px;color:rgba(255,255,255,.45);line-height:1.6}
+.gmap{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:28px}
+.gmap-globe{font-size:72px;text-align:center;display:block;margin-bottom:16px}
+.flags{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:18px}
+.flag{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:4px 11px;font-size:12px;color:rgba(255,255,255,.65)}
+.gplatforms{display:flex;flex-direction:column;gap:8px}
+.gplat{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.05);border-radius:7px;padding:9px 14px}
+.gplat-name{font-size:13px;color:var(--white);font-weight:500}
+.gplat-status{font-size:10px;color:var(--gold);font-weight:700;letter-spacing:.06em}
+
+/* FEATURES */
+.features{padding:80px 0;background:var(--ivory)}
+.features-in{max-width:1200px;margin:0 auto;padding:0 24px}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ffcard{background:var(--white);border:1.5px solid var(--bone);border-radius:12px;padding:22px 20px;transition:all .2s;cursor:pointer}
+.ffcard:hover{border-color:var(--gold);box-shadow:var(--sh);transform:translateY(-2px)}
+.fficon{font-size:30px;margin-bottom:10px;display:block}
+.fftitle{font-size:14px;font-weight:700;color:var(--text);margin-bottom:5px}
+.ffdesc{font-size:12px;color:var(--mid);line-height:1.65}
+
+/* TESTIMONIALS */
+.testimonials{padding:80px 0;background:var(--bone)}
+.test-in{max-width:1200px;margin:0 auto;padding:0 24px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tcard{background:var(--white);border-radius:12px;padding:22px 20px;border:1.5px solid var(--bone);position:relative;transition:all .2s}
+.tcard:hover{box-shadow:var(--sh);border-color:var(--beige)}
+.tqmark{font-family:'Playfair Display',serif;font-size:56px;color:var(--bone);line-height:1;position:absolute;top:10px;left:16px}
+.ttext{font-size:13px;line-height:1.78;color:var(--mid);padding-top:22px;margin-bottom:14px;position:relative}
+.tperson{display:flex;align-items:center;gap:10px}
+.tav{width:38px;height:38px;border-radius:50%;background:var(--bone);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.tname{font-size:13px;font-weight:700;color:var(--text)}
+.trole{font-size:11px;color:var(--light)}
+.ttype{font-size:9px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:3px;margin-left:auto;flex-shrink:0}
+.tw{background:var(--teal);color:var(--white)}
+.tb{background:var(--copper);color:var(--white)}
+
+/* APP BANNER */
+.appbanner{padding:56px 0;background:linear-gradient(135deg,var(--teal),#1A7A5E)}
+.app-in{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:36px;flex-wrap:wrap}
+.app-text .section-title{color:var(--white);font-size:26px}
+.app-text .section-sub{color:rgba(255,255,255,.72);margin-top:8px;font-size:14px;max-width:400px}
+.appbtns{display:flex;gap:10px;flex-wrap:wrap}
+.appbtn{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);border-radius:10px;padding:11px 18px;color:var(--white);cursor:pointer;transition:all .2s}
+.appbtn:hover{background:rgba(255,255,255,.18)}
+.appbtn-icon{font-size:26px}
+.appbtn-lbl{font-size:10px;color:rgba(255,255,255,.65)}
+.appbtn-store{font-size:14px;font-weight:700}
+.appstats{display:flex;gap:24px}
+.appstat-n{font-family:'Playfair Display',serif;font-size:26px;color:var(--white);font-weight:700}
+.appstat-l{font-size:11px;color:rgba(255,255,255,.55)}
+
+/* FOOTER */
+footer{background:var(--loom);color:rgba(255,255,255,.65);padding:56px 0 28px}
+.footer-in{max-width:1200px;margin:0 auto;padding:0 24px}
+.fgrid2{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:36px;margin-bottom:44px}
+.fbrand-name{font-family:'Playfair Display',serif;font-size:20px;color:var(--white);margin-bottom:7px}
+.fbrand-name span{color:var(--gold)}
+.fbrand-desc{font-size:12px;color:rgba(255,255,255,.4);line-height:1.75;max-width:260px}
+.fttl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--white);margin-bottom:14px}
+.flinks{display:flex;flex-direction:column;gap:7px}
+.flinks a{font-size:12px;color:rgba(255,255,255,.45);transition:color .15s}
+.flinks a:hover{color:var(--gold)}
+.fbot{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.fbot-txt{font-size:11px;color:rgba(255,255,255,.3)}
+.fcerts{display:flex;gap:8px}
+.fcert{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:4px 10px;font-size:10px;color:rgba(255,255,255,.4)}
+.fplangs{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.flang{font-size:11px;color:rgba(255,255,255,.35);cursor:pointer;transition:color .15s}
+.flang:hover{color:var(--gold)}
+
+/* SCROLL FADE */
+.fade-in{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--teal);color:var(--white);padding:11px 24px;border-radius:8px;font-size:13px;font-weight:500;opacity:0;transition:all .3s;pointer-events:none;z-index:999;border-left:3px solid var(--gold)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-content{grid-template-columns:1fr}.hero-cards{display:none}
+  .hgrid{grid-template-columns:repeat(2,1fr)}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .igrid{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:repeat(2,1fr)}
+  .tgrid{grid-template-columns:repeat(2,1fr)}
+  .wgrid{grid-template-columns:repeat(2,1fr)}
+  .fgrid2{grid-template-columns:repeat(2,1fr)}
+  .ggrid{grid-template-columns:1fr}
+  .how-steps{grid-template-columns:1fr;gap:16px}.sarr{display:none}
+}
+@media(max-width:640px){
+  .pgrid{grid-template-columns:1fr}
+  .tgrid{grid-template-columns:1fr}
+  .wgrid{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .top-trust{display:none}.top-msg{display:none}
+  .nav-cats-inner a{font-size:12px;padding:10px 11px}
+  .appbanner .app-in{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- ① TOP BAR -->
+<div class="top-bar">
+  <div class="top-trust">
+    <span>🔒 Secure Payments</span>
+    <span>📦 Ships to 138 Countries</span>
+    <span>🏆 GI Certified</span>
+  </div>
+  <span class="top-msg">🎊 Zero commission for new weavers this month — <a href="#">Join free →</a></span>
+  <div class="lang-wrap">
+    <span>🌐</span>
+    <select class="lang-sel" id="lang-sel" onchange="switchLang(this.value)">
+      <option value="en">English</option>
+      <option value="hi">हिंदी</option>
+      <option value="ta">தமிழ்</option>
+      <option value="te">తెలుగు</option>
+      <option value="bn">বাংলা</option>
+      <option value="kn">ಕನ್ನಡ</option>
+      <option value="mr">मराठी</option>
+      <option value="gu">ગુજરાતી</option>
+      <option value="pa">ਪੰਜਾਬੀ</option>
+      <option value="ur">اردو</option>
+      <option value="de">Deutsch 🇩🇪</option>
+      <option value="fr">Français 🇫🇷</option>
+      <option value="ja">日本語 🇯🇵</option>
+      <option value="zh">中文 🇨🇳</option>
+      <option value="ar">العربية 🇸🇦</option>
+    </select>
+  </div>
+</div>
+
+<!-- ② NAVBAR -->
+<nav class="navbar">
+  <div class="nav-main">
+    <div class="nav-brand">
+      <div class="brand-name">Loom<span>Link</span></div>
+      <div class="brand-tag">by weavers, for the world</div>
+    </div>
+    <div class="nav-sw">
+      <input class="nav-si" id="nav-si" placeholder="Search sarees, shawls, ikat, patola..."/>
+      <button class="nav-sb">🔍</button>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-sell" id="ns-sell">Sell on LoomLink</button>
+      <button class="nav-sign" id="ns-sign">Sign In</button>
+      <button class="nav-cart" onclick="toggleCart()">🛒 Cart <span class="cbadge" id="cbadge">0</span></button>
+    </div>
+  </div>
+  <div class="nav-cats">
+    <div class="nav-cats-inner">
+      <a href="#">Sarees</a><a href="#">Shawls &amp; Stoles</a><a href="#">Fabrics</a>
+      <a href="#">Home Textiles</a><a href="#">Dress Material</a><a href="#">Kids Wear</a>
+      <a href="#">Wholesale / Bulk</a><a href="#" class="hot">🏆 GI Certified</a>
+      <a href="#" class="hot">🔥 Festival Sale</a><a href="#">Design Studio</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ③ HERO -->
+<section class="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow" id="h-eye">Direct from India's looms to your door</div>
+      <h1 class="hero-h" id="h-head">India's Weavers.<br/><em>World's</em> Buyers.</h1>
+      <p class="hero-p" id="h-sub">Buy authentic handloom direct from 47,000+ artisans across India. No middlemen. No markups. Real earnings for real weavers.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" id="h-shop">Shop Handloom</button>
+        <button class="btn-secondary" id="h-weav">Become a Weaver</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><span class="hstat-n">47,200+</span><span class="hstat-l">Weavers</span></div>
+        <div class="hstat"><span class="hstat-n">138</span><span class="hstat-l">Countries</span></div>
+        <div class="hstat"><span class="hstat-n">₹840 Cr</span><span class="hstat-l">Paid to Weavers</span></div>
+        <div class="hstat"><span class="hstat-n">0</span><span class="hstat-l">Middlemen</span></div>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="hcard big" onclick="addToCart('Banarasi Silk Saree')">
+        <div class="hcard-img pi-1"><span class="hbadge">GI CERTIFIED</span>🧣</div>
+        <div class="hcard-b">
+          <div class="hcard-name">Banarasi Pure Silk Saree</div>
+          <div class="hcard-w">👩 Radha Devi, Varanasi · 25 yrs craft</div>
+          <div class="hcard-price">₹4,800 <span style="font-size:10px;color:rgba(255,255,255,.35);font-weight:400">≈ $58</span></div>
+        </div>
+      </div>
+      <div class="hcard" onclick="addToCart('Pochampally Ikat')">
+        <div class="hcard-img pi-2">🪡</div>
+        <div class="hcard-b">
+          <div class="hcard-name">Pochampally Ikat</div>
+          <div class="hcard-w">👨 Suresh, Nalgonda</div>
+          <div class="hcard-price">₹1,200</div>
+        </div>
+      </div>
+      <div class="hcard" onclick="addToCart('Kanjeevaram Silk')">
+        <div class="hcard-img pi-3">🧵</div>
+        <div class="hcard-b">
+          <div class="hcard-name">Kanjeevaram Silk</div>
+          <div class="hcard-w">👩 Meenakshi, Kanchipuram</div>
+          <div class="hcard-price">₹8,500</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ④ LIVE TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-lbl">🟢 LIVE</div>
+  <div class="ticker-scroll"><div class="ticker-inner" id="ticker"></div></div>
+</div>
+
+<!-- ⑤ HERITAGE CATEGORIES -->
+<section class="heritage fade-in">
+  <div class="container">
+    <div class="sec-hdr">
+      <div>
+        <div class="section-eyebrow">Explore by Textile Heritage</div>
+        <h2 class="section-title">Centuries of craft, one marketplace</h2>
+      </div>
+      <button class="btn-outline">View all 42 categories →</button>
+    </div>
+    <div class="hgrid" id="hgrid"></div>
+  </div>
+</section>
+
+<!-- ⑥ FEATURED PRODUCTS -->
+<section class="products fade-in">
+  <div class="container">
+    <div class="sec-hdr" style="margin-bottom:28px">
+      <div>
+        <div class="section-eyebrow">Featured Products</div>
+        <h2 class="section-title">Handpicked from the Loom</h2>
+      </div>
+      <div class="filter-row">
+        <button class="fbtn active" onclick="filterProducts(this,'all')">All</button>
+        <button class="fbtn" onclick="filterProducts(this,'saree')">Sarees</button>
+        <button class="fbtn" onclick="filterProducts(this,'shawl')">Shawls</button>
+        <button class="fbtn" onclick="filterProducts(this,'bulk')">Wholesale</button>
+      </div>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+    <div style="text-align:center;margin-top:32px">
+      <button class="btn-copper">Browse All 1,20,000+ Products →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ⑦ IMPACT -->
+<section class="impact fade-in" id="impact-sec">
+  <div class="imp-in">
+    <div class="imp-hdr">
+      <div class="section-eyebrow" style="color:var(--gold)">Real Impact, Real Numbers</div>
+      <h2 class="section-title" style="color:var(--white)">Changing lives, one thread at a time</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.55);margin:0 auto 0">Since 2019, LoomLink has directly empowered weavers — eliminating middlemen and putting money where it belongs.</p>
+    </div>
+    <div class="igrid">
+      <div class="icard"><span class="inum" id="ic1">0</span><div class="ilbl">Weavers on Platform<div class="isub">Across 24 Indian states</div></div></div>
+      <div class="icard"><span class="inum" id="ic2">0</span><div class="ilbl">Countries Reached<div class="isub">Products shipped worldwide</div></div></div>
+      <div class="icard"><span class="inum" id="ic3">0</span><div class="ilbl">Crore ₹ Paid to Weavers<div class="isub">Direct, no deductions</div></div></div>
+      <div class="icard"><span class="inum" id="ic4">0</span><div class="ilbl">% Avg Income Increase<div class="isub">vs pre-LoomLink earnings</div></div></div>
+    </div>
+    <div class="ichart">
+      <div class="chart-ttl">Monthly weaver income (LoomLink vs traditional market, INR)</div>
+      <div id="chart-rows"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑧ HOW IT WORKS -->
+<section class="how fade-in">
+  <div class="how-in">
+    <div class="how-hdr">
+      <div class="section-eyebrow">No Middlemen. Ever.</div>
+      <h2 class="section-title">How LoomLink Works</h2>
+      <p class="section-sub" style="margin:0 auto">Three steps between a weaver's loom and your home — anywhere in the world.</p>
+    </div>
+    <div class="how-steps">
+      <div class="wstep"><div class="snum">1</div><div class="sicon si1">🧑‍🦱</div><div class="stitle">Weaver Lists for Free</div><div class="sdesc">A weaver in Varanasi photographs their saree and lists it in minutes using voice-to-text in Hindi or any regional language. Zero fees, zero commission to start.</div></div>
+      <div class="sarr">→</div>
+      <div class="wstep"><div class="snum">2</div><div class="sicon si2">🌍</div><div class="stitle">You Discover &amp; Buy</div><div class="sdesc">Buyers worldwide browse, filter by region, craft type, or material. AI recommends pieces based on taste. Pay in your own currency with full security.</div></div>
+      <div class="sarr">→</div>
+      <div class="wstep"><div class="snum">3</div><div class="sicon si3">📦</div><div class="stitle">Ships Direct to You</div><div class="sdesc">Your order ships from the weaver's village — with live tracking, customs documentation, and a hand-signed authenticity certificate included.</div></div>
+    </div>
+    <div class="nomid">
+      <div class="nm-col">
+        <div class="nm-bad nm-bad-red">TRADITIONAL</div>
+        <div class="nm-title">Weaver earns 12–18% of final price</div>
+        <div class="nm-sub">Weaver → Agent → Wholesaler → Retailer → You.<br/>4 middlemen. Weaver sees pennies.</div>
+      </div>
+      <div class="nm-div">⛔<br/><span style="font-size:13px;color:rgba(255,255,255,.3)">vs</span></div>
+      <div class="nm-col">
+        <div class="nm-bad nm-bad-green">LOOMLINK</div>
+        <div class="nm-title" style="color:var(--gold-l)">Weaver earns 78–85% of final price</div>
+        <div class="nm-sub">Weaver → LoomLink → You.<br/>That's it. Every rupee counts.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑨ WEAVER SPOTLIGHT -->
+<section class="weavers fade-in">
+  <div class="weavers-in">
+    <div class="weavers-hdr">
+      <div class="section-eyebrow">Meet the Makers</div>
+      <h2 class="section-title">Every product has a human story</h2>
+      <p class="section-sub" style="margin:0 auto">When you buy on LoomLink, you know exactly who made it, where they live, and how your purchase changed their life.</p>
+    </div>
+    <div class="wgrid" id="wgrid"></div>
+    <div style="text-align:center;margin-top:36px">
+      <button class="btn-outline">Meet all 47,200+ Weavers →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ⑩ GLOBAL TRADE -->
+<section class="global fade-in">
+  <div class="global-in">
+    <div class="global-hdr">
+      <div class="section-eyebrow" style="color:var(--gold)">Global Trade Hub</div>
+      <h2 class="section-title" style="color:var(--white)">India's handlooms.<br/>The world's wardrobes.</h2>
+      <p class="section-sub" style="color:rgba(255,255,255,.55);margin:0 auto">LoomLink connects Indian weavers to international marketplaces, wholesale buyers, and individual shoppers across 138 countries.</p>
+    </div>
+    <div class="ggrid">
+      <div class="gfeatures">
+        <div class="gfeat"><div class="gficon">🛒</div><div><div class="gftitle">Amazon Handmade Integration</div><div class="gfdesc">Products synced automatically to Amazon Handmade in 14 countries. One listing, global reach.</div></div></div>
+        <div class="gfeat"><div class="gficon">🌿</div><div><div class="gftitle">Etsy &amp; Folksy Sync</div><div class="gfdesc">Reach conscious shoppers on Etsy globally and Folksy in the UK. Inventory managed from one dashboard.</div></div></div>
+        <div class="gfeat"><div class="gficon">💱</div><div><div class="gftitle">Multi-Currency Pricing</div><div class="gfdesc">Prices shown in USD, EUR, GBP, JPY, AED, SGD and 40+ currencies. Weavers always paid in INR.</div></div></div>
+        <div class="gfeat"><div class="gficon">📋</div><div><div class="gftitle">Export Documentation</div><div class="gfdesc">Auto-generated customs declarations, GI certificates, and origin proofs — ready for any country.</div></div></div>
+        <div class="gfeat"><div class="gficon">🏭</div><div><div class="gftitle">Wholesale &amp; Bulk Orders</div><div class="gfdesc">International retailers and designers place bulk orders with direct weaver contact and MOQ flexibility.</div></div></div>
+        <div class="gfeat"><div class="gficon">📦</div><div><div class="gftitle">DHL / FedEx / India Post</div><div class="gfdesc">Negotiated rates. Express 3–5 days or Economy 10–18 days. Real-time tracking included.</div></div></div>
+      </div>
+      <div class="gmap">
+        <span class="gmap-globe">🌍</span>
+        <div class="flags">
+          <span class="flag">🇺🇸 USA</span><span class="flag">🇬🇧 UK</span><span class="flag">🇩🇪 Germany</span>
+          <span class="flag">🇫🇷 France</span><span class="flag">🇯🇵 Japan</span><span class="flag">🇦🇺 Australia</span>
+          <span class="flag">🇨🇦 Canada</span><span class="flag">🇸🇬 Singapore</span><span class="flag">🇦🇪 UAE</span>
+          <span class="flag">🇧🇷 Brazil</span><span class="flag">🇰🇷 Korea</span><span class="flag">+127 more</span>
+        </div>
+        <div class="gplatforms">
+          <div class="gplat"><span class="gplat-name">🛒 Amazon Handmade</span><span class="gplat-status">✓ INTEGRATED</span></div>
+          <div class="gplat"><span class="gplat-name">🌿 Etsy Global</span><span class="gplat-status">✓ INTEGRATED</span></div>
+          <div class="gplat"><span class="gplat-name">🏪 Folksy (UK)</span><span class="gplat-status">✓ INTEGRATED</span></div>
+          <div class="gplat"><span class="gplat-name">🛍 Meesho Export</span><span class="gplat-status">✓ INTEGRATED</span></div>
+          <div class="gplat"><span class="gplat-name">🔗 Direct B2B API</span><span class="gplat-status">✓ AVAILABLE</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑪ FEATURES GRID -->
+<section class="features fade-in">
+  <div class="features-in">
+    <div style="text-align:center;margin-bottom:44px">
+      <div class="section-eyebrow">Everything on One Platform</div>
+      <h2 class="section-title">Built for weavers. Loved by the world.</h2>
+    </div>
+    <div class="fgrid" id="fgrid"></div>
+  </div>
+</section>
+
+<!-- ⑫ TESTIMONIALS -->
+<section class="testimonials fade-in">
+  <div class="test-in">
+    <div style="text-align:center;margin-bottom:44px">
+      <div class="section-eyebrow">Voices from the Loom &amp; the World</div>
+      <h2 class="section-title">What they say</h2>
+    </div>
+    <div class="tgrid" id="tgrid"></div>
+  </div>
+</section>
+
+<!-- ⑬ APP BANNER -->
+<section class="appbanner fade-in">
+  <div class="app-in">
+    <div class="app-text">
+      <h2 class="section-title">Take the loom with you</h2>
+      <p class="section-sub">Weavers manage orders from their village. Buyers shop from anywhere. Works in 15 languages — even offline for remote areas.</p>
+    </div>
+    <div class="appbtns">
+      <div class="appbtn"><div class="appbtn-icon">📱</div><div><div class="appbtn-lbl">Download on the</div><div class="appbtn-store">App Store</div></div></div>
+      <div class="appbtn"><div class="appbtn-icon">🤖</div><div><div class="appbtn-lbl">Get it on</div><div class="appbtn-store">Google Play</div></div></div>
+    </div>
+    <div class="appstats">
+      <div><div class="appstat-n">4.9★</div><div class="appstat-l">App rating</div></div>
+      <div><div class="appstat-n">2.1M+</div><div class="appstat-l">Downloads</div></div>
+      <div><div class="appstat-n">15</div><div class="appstat-l">Languages</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑭ FOOTER -->
+<footer>
+  <div class="footer-in">
+    <div class="fgrid2">
+      <div>
+        <div class="fbrand-name">Loom<span>Link</span></div>
+        <p class="fbrand-desc">India's first zero-middleman handloom marketplace. Connecting 47,000+ weavers directly to the world since 2019. Certified by Office of the Development Commissioner for Handlooms.</p>
+        <div class="fplangs">
+          <span class="flang">English</span><span class="flang">हिंदी</span><span class="flang">தமிழ்</span>
+          <span class="flang">తెలుగు</span><span class="flang">বাংলা</span><span class="flang">ಕನ್ನಡ</span>
+          <span class="flang">मराठी</span><span class="flang">ગુજરાતી</span><span class="flang">ਪੰਜਾਬੀ</span>
+          <span class="flang">اردو</span><span class="flang">Deutsch</span><span class="flang">Français</span>
+          <span class="flang">日本語</span><span class="flang">中文</span><span class="flang">العربية</span>
+        </div>
+      </div>
+      <div>
+        <div class="fttl">For Buyers</div>
+        <div class="flinks">
+          <a href="#">How to Buy</a><a href="#">Track My Order</a><a href="#">Returns Policy</a>
+          <a href="#">Authenticity Guarantee</a><a href="#">Currency Converter</a><a href="#">Gift Cards</a>
+        </div>
+      </div>
+      <div>
+        <div class="fttl">For Weavers</div>
+        <div class="flinks">
+          <a href="#">Start Selling</a><a href="#">Weaver Dashboard</a><a href="#">List Products</a>
+          <a href="#">Payment Guide</a><a href="#">Training Videos</a><a href="#">GI Tag Registration</a>
+        </div>
+      </div>
+      <div>
+        <div class="fttl">Global Trade</div>
+        <div class="flinks">
+          <a href="#">Wholesale Buyers</a><a href="#">Amazon Integration</a><a href="#">Etsy Sync</a>
+          <a href="#">Export Docs</a><a href="#">B2B API</a><a href="#">Shipping Partners</a>
+        </div>
+      </div>
+      <div>
+        <div class="fttl">Company</div>
+        <div class="flinks">
+          <a href="#">About LoomLink</a><a href="#">Our Mission</a><a href="#">Press &amp; Media</a>
+          <a href="#">Impact Report 2024</a><a href="#">Careers</a><a href="#">Contact Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="fbot">
+      <div class="fbot-txt">© 2025 LoomLink Technologies Pvt. Ltd. · Made with 🧵 in India</div>
+      <div class="fcerts">
+        <span class="fcert">🏆 GI Mark</span>
+        <span class="fcert">🇮🇳 Make in India</span>
+        <span class="fcert">🛡 SSL Secured</span>
+        <span class="fcert">✅ ISO 9001</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== LANGUAGE DATA ===== */
+const L = {
+  en:{eye:"Direct from India's looms to your door",head:"India's Weavers.<br/><em>World's</em> Buyers.",sub:"Buy authentic handloom direct from 47,000+ artisans across India. No middlemen. No markups. Real earnings for real weavers.",shop:"Shop Handloom",weav:"Become a Weaver",sell:"Sell on LoomLink",sign:"Sign In",ph:"Search sarees, shawls, ikat, patola..."},
+  hi:{eye:"भारत के करघे से सीधे आपके दरवाज़े तक",head:"भारत के बुनकर।<br/><em>दुनिया के</em> खरीदार।",sub:"भारत भर के 47,000+ कारीगरों से सीधे असली हथकरघा खरीदें। कोई बिचौलिया नहीं। असली बुनकरों की असली कमाई।",shop:"हथकरघा खरीदें",weav:"बुनकर बनें",sell:"LoomLink पर बेचें",sign:"साइन इन",ph:"साड़ी, शॉल, इकत खोजें..."},
+  ta:{eye:"இந்தியாவின் நெசவாலர்களிடமிருந்து நேரடியாக",head:"இந்தியாவின் நெசவாளர்கள்.<br/><em>உலகின்</em> வாங்குபவர்கள்.",sub:"இந்தியா முழுவதும் 47,000+ கைவினைஞர்களிடமிருந்து நேரடியாக வாங்குங்கள். தரகர்கள் இல்லை.",shop:"இப்போது வாங்கு",weav:"நெசவாளராகுங்கள்",sell:"LoomLink-ல் விற்க",sign:"உள்நுழைக",ph:"புடவை, சால்வை தேடுங்கள்..."},
+  te:{eye:"భారతదేశపు నేత కళాకారుల నుండి నేరుగా",head:"భారత నేత కళాకారులు.<br/><em>ప్రపంచ</em> వినియోగదారులు.",sub:"భారతదేశంలోని 47,000+ కళాకారుల నుండి నేరుగా హస్తకళా వస్త్రాలు కొనుగోలు చేయండి. మధ్యవర్తులు లేరు.",shop:"ఇప్పుడు కొనండి",weav:"నేత కళాకారులు అవ్వండి",sell:"LoomLink లో అమ్మండి",sign:"సైన్ ఇన్",ph:"చీరలు, శాలువాలు వెతకండి..."},
+  bn:{eye:"ভারতের তাঁতিদের কাছ থেকে সরাসরি",head:"ভারতের তাঁতিরা।<br/><em>বিশ্বের</em> ক্রেতারা।",sub:"সারা ভারতের ৪৭,০০০+ কারিগরের কাছ থেকে সরাসরি হাতে বোনা কাপড় কিনুন। কোনো দালাল নেই।",shop:"এখনই কিনুন",weav:"তাঁতি হন",sell:"LoomLink-এ বিক্রি করুন",sign:"সাইন ইন",ph:"শাড়ি, শাল খুঁজুন..."},
+  kn:{eye:"ಭಾರತದ ನೇಕಾರರಿಂದ ನೇರವಾಗಿ",head:"ಭಾರತದ ನೇಕಾರರು.<br/><em>ವಿಶ್ವದ</em> ಖರೀದಿದಾರರು.",sub:"ಭಾರತಾದ್ಯಂತ 47,000+ ಕಲಾವಿದರಿಂದ ನೇರವಾಗಿ ಕೈಮಗ್ಗ ಖರೀದಿಸಿ. ದಲ್ಲಾಳಿಗಳಿಲ್ಲ.",shop:"ಈಗ ಕೊಳ್ಳಿ",weav:"ನೇಕಾರರಾಗಿ",sell:"LoomLink ನಲ್ಲಿ ಮಾರಿ",sign:"ಸೈನ್ ಇನ್",ph:"ಸೀರೆ, ಶಾಲು ಹುಡುಕಿ..."},
+  mr:{eye:"भारताच्या विणकरांकडून थेट",head:"भारताचे विणकर.<br/><em>जगाचे</em> खरेदीदार.",sub:"संपूर्ण भारतातील 47,000+ कारागिरांकडून थेट हातमाग खरेदी करा. कोणताही मध्यस्थ नाही.",shop:"आता खरेदी करा",weav:"विणकर व्हा",sell:"LoomLink वर विका",sign:"साइन इन",ph:"साडी, शाल शोधा..."},
+  gu:{eye:"ભારતના વણકરો પાસેથી સીધું",head:"ભારતના વણકરો.<br/><em>દુનિયાના</em> ખરીદનારા.",sub:"ભારત ભરના 47,000+ કારીગરો પાસેથી સીધા હાથવણાટ ખરીદો. કોઈ દલાલ નહીં.",shop:"અત્યારે ખરીદો",weav:"વણકર બનો",sell:"LoomLink પર વેચો",sign:"સાઇન ઇન",ph:"સાડી, શાલ શોધો..."},
+  pa:{eye:"ਭਾਰਤ ਦੇ ਬੁਣਕਰਾਂ ਤੋਂ ਸਿੱਧੇ",head:"ਭਾਰਤ ਦੇ ਬੁਣਕਰ.<br/><em>ਦੁਨੀਆ ਦੇ</em> ਖਰੀਦਦਾਰ.",sub:"ਪੂਰੇ ਭਾਰਤ ਦੇ 47,000+ ਕਾਰੀਗਰਾਂ ਤੋਂ ਸਿੱਧਾ ਹੱਥਕਰਘਾ ਖਰੀਦੋ। ਕੋਈ ਵਿਚੋਲਾ ਨਹੀਂ।",shop:"ਹੁਣੇ ਖਰੀਦੋ",weav:"ਬੁਣਕਰ ਬਣੋ",sell:"LoomLink 'ਤੇ ਵੇਚੋ",sign:"ਸਾਈਨ ਇਨ",ph:"ਸਾੜੀ, ਸ਼ਾਲ ਲੱਭੋ..."},
+  ur:{eye:"ہندوستان کے بنکروں سے سیدھا",head:"ہندوستان کے بنکر.<br/><em>دنیا کے</em> خریدار.",sub:"ہندوستان بھر کے 47,000+ کاریگروں سے براہ راست خریدیں۔ کوئی بیچوان نہیں۔",shop:"ابھی خریدیں",weav:"بنکر بنیں",sell:"LoomLink پر بیچیں",sign:"سائن ان",ph:"ساڑی، شال تلاش کریں..."},
+  de:{eye:"Direkt von Indiens Webern zu Ihrer Tür",head:"Indische Weber.<br/><em>Weltweite</em> Käufer.",sub:"Kaufen Sie authentische Handwebwaren direkt von über 47.000 Handwerkern in ganz Indien. Keine Zwischenhändler.",shop:"Jetzt einkaufen",weav:"Weber werden",sell:"Auf LoomLink verkaufen",sign:"Anmelden",ph:"Saris, Schals suchen..."},
+  fr:{eye:"Directement des tisserands d'Inde",head:"Tisserands indiens.<br/><em>Acheteurs</em> du monde.",sub:"Achetez des tissus artisanaux directement auprès de plus de 47 000 artisans en Inde. Sans intermédiaires.",shop:"Acheter maintenant",weav:"Devenir tisserand",sell:"Vendre sur LoomLink",sign:"Se connecter",ph:"Rechercher saris, châles..."},
+  ja:{eye:"インドの職人から直接お届け",head:"インドの織り手が。<br/><em>世界の</em>買い手へ。",sub:"インド全土の47,000人以上の職人から直接本物の手織り製品を購入。仲介業者なし。",shop:"今すぐ購入",weav:"職人になる",sell:"LoomLinkで販売",sign:"サインイン",ph:"サリー、ショール検索..."},
+  zh:{eye:"直接来自印度织工",head:"印度织工。<br/><em>全球</em>买家。",sub:"直接从印度47,000多名工匠处购买正宗手工纺织品。没有中间商，没有加价。",shop:"立即购买",weav:"成为织工",sell:"在LoomLink上销售",sign:"登录",ph:"搜索纱丽、披肩..."},
+  ar:{eye:"مباشرةً من حُرفيي الهند",head:"نساجو الهند.<br/><em>مشترو</em> العالم.",sub:"اشترِ المنسوجات اليدوية الأصيلة مباشرةً من أكثر من 47,000 حرفي في أنحاء الهند. بدون وسطاء.",shop:"تسوق الآن",weav:"كن نساجاً",sell:"البيع على LoomLink",sign:"تسجيل الدخول",ph:"ابحث عن الساري والشالات..."}
+};
+function switchLang(l){
+  const d=L[l]||L.en;
+  document.getElementById('h-eye').textContent=d.eye;
+  document.getElementById('h-head').innerHTML=d.head;
+  document.getElementById('h-sub').textContent=d.sub;
+  document.getElementById('h-shop').textContent=d.shop;
+  document.getElementById('h-weav').textContent=d.weav;
+  document.getElementById('ns-sell').textContent=d.sell;
+  document.getElementById('ns-sign').textContent=d.sign;
+  document.getElementById('nav-si').placeholder=d.ph;
+  document.documentElement.dir=(l==='ur'||l==='ar')?'rtl':'ltr';
+}
+
+/* ===== HERO CANVAS — WOVEN GRID ===== */
+function drawHeroWeave(){
+  const c=document.getElementById('hero-canvas');
+  c.width=window.innerWidth; c.height=c.parentElement.offsetHeight||520;
+  const ctx=c.getContext('2d');
+  const sp=36;
+  for(let x=0;x<c.width;x+=sp){
+    ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,c.height);
+    ctx.strokeStyle='rgba(212,146,28,0.22)';ctx.lineWidth=1;ctx.stroke();
+  }
+  for(let y=0;y<c.height;y+=sp){
+    ctx.beginPath();
+    for(let x=0;x<=c.width;x+=2){
+      const wave=Math.sin((x+y)/28)*4;
+      x===0?ctx.moveTo(x,y+wave):ctx.lineTo(x,y+wave);
+    }
+    ctx.strokeStyle='rgba(12,79,59,0.15)';ctx.lineWidth=1;ctx.stroke();
+  }
+}
+drawHeroWeave();
+window.addEventListener('resize',drawHeroWeave);
+
+/* ===== TICKER ===== */
+const TICKS=[
+  '🧵 Radha from Varanasi just listed a Banarasi Silk Saree',
+  '📦 Order shipped to 🇩🇪 Berlin from Pochampally',
+  '👩 Meenakshi from Kanchipuram completed 5 orders today',
+  '🌟 New GI-certified Jamdani added by Fatima, Murshidabad',
+  '💸 Suresh from Nalgonda earned ₹18,400 this week',
+  '📦 Pashmina shawl shipped to 🇯🇵 Tokyo',
+  '🆕 Ahmed from Kashmir listed 12 new Pashmina designs',
+  '🌍 First order from 🇧🇷 Brazil — Sambalpuri saree!',
+  '🏆 LoomLink Weaver of the Month: Padmavathi, Dharmavaram',
+  '💱 USD/INR locked at 84.2 for this week',
+  '📦 Bulk order of 200 dupattas placed by 🇬🇧 London retailer',
+  '🤝 Krishnaswamy joined LoomLink — welcome from Kanchipuram!'
+];
+function buildTicker(){
+  const el=document.getElementById('ticker');
+  const items=[...TICKS,...TICKS].map(t=>`<div class="ticker-item">${t}</div>`).join('');
+  el.innerHTML=items;
+}
+buildTicker();
+
+/* ===== HERITAGE GRID ===== */
+const HERITAGE=[
+  {name:'Banarasi Silk',region:'Varanasi, UP',cnt:'8,200+ products',cls:'hc1',icon:'🧣',gi:true},
+  {name:'Kanjeevaram',region:'Kanchipuram, TN',cnt:'6,400+ products',cls:'hc2',icon:'👗',gi:true},
+  {name:'Pochampally Ikat',region:'Telangana',cnt:'4,100+ products',cls:'hc3',icon:'🪡',gi:true},
+  {name:'Jamdani',region:'Murshidabad, WB',cnt:'3,200+ products',cls:'hc4',icon:'🌸',gi:true},
+  {name:'Pashmina',region:'Kashmir',cnt:'5,500+ products',cls:'hc5',icon:'🧤',gi:true},
+  {name:'Chanderi',region:'Madhya Pradesh',cnt:'2,800+ products',cls:'hc6',icon:'✨',gi:false},
+  {name:'Sambalpuri',region:'Odisha',cnt:'2,200+ products',cls:'hc7',icon:'🌀',gi:true},
+  {name:'Phulkari',region:'Punjab',cnt:'1,900+ products',cls:'hc8',icon:'🌺',gi:false},
+];
+document.getElementById('hgrid').innerHTML=HERITAGE.map(h=>`
+  <div class="hcard2" onclick="showToast('Browsing ${h.name}...')">
+    <div class="hcard2-img ${h.cls}">${h.icon}${h.gi?'<span class="gi-tag">GI TAG</span>':''}</div>
+    <div class="hcard2-b">
+      <div class="hcard2-name">${h.name}</div>
+      <div class="hcard2-reg">${h.region}</div>
+      <div class="hcard2-cnt">${h.cnt}</div>
+    </div>
+  </div>`).join('');
+
+/* ===== PRODUCTS GRID ===== */
+const PRODUCTS=[
+  {name:'Banarasi Pure Silk Saree',desc:'Handwoven with real zari on a traditional pit loom. 6.3m with blouse piece.',wname:'Radha Devi',wloc:'Varanasi, UP',wav:'👩',price:'₹4,800',usd:'≈ $58',cls:'pi-1',badges:['bgi','bexp'],tag:'saree'},
+  {name:'Pochampally Double Ikat',desc:'Geometric resist-dyed patterns unique to Nalgonda district. 100% cotton.',wname:'Suresh Kumar',wloc:'Nalgonda, TG',wav:'👨',price:'₹1,200',usd:'≈ $14',cls:'pi-2',badges:['bgi'],tag:'saree'},
+  {name:'Kanjeevaram Silk Saree',desc:'Temple border design with mulberry silk. Traditional Korvai construction.',wname:'Meenakshi',wloc:'Kanchipuram, TN',wav:'👩',price:'₹8,500',usd:'≈ $102',cls:'pi-3',badges:['bgi','bnew'],tag:'saree'},
+  {name:'Kashmiri Pashmina Shawl',desc:'Grade-A pashm fiber, hand-spun, hand-embroidered sozni work. 200 count.',wname:'Ahmed Wani',wloc:'Srinagar, JK',wav:'👨',price:'₹6,500',usd:'≈ $78',cls:'pi-5',badges:['bgi','bexp'],tag:'shawl'},
+  {name:'Jamdani Cotton Dupatta',desc:'Supplementary weft technique, floral motifs. UNESCO heritage craft.',wname:'Fatima Khatoon',wloc:'Murshidabad, WB',wav:'👩',price:'₹2,200',usd:'≈ $26',cls:'pi-4',badges:['bgi'],tag:'shawl'},
+  {name:'Sambalpuri Bandha Saree',desc:'Ikat tie-dye on silk-cotton blend. Traditional temple and fish motifs.',wname:'Padma Sahu',wloc:'Sambalpur, OD',wav:'👩',price:'₹3,400',usd:'≈ $41',cls:'pi-6',badges:['bexp','bnew'],tag:'bulk'},
+];
+function renderProducts(filter='all'){
+  const filtered=filter==='all'?PRODUCTS:PRODUCTS.filter(p=>p.tag===filter);
+  document.getElementById('pgrid').innerHTML=filtered.map(p=>`
+    <div class="pcard">
+      <div class="pcard-img ${p.cls}">
+        <div class="pbadge">${p.badges.map(b=>`<span class="badge ${b}">${b==='bgi'?'GI TAG':b==='bexp'?'EXPORT READY':'NEW'}</span>`).join('')}</div>
+        ${['🧣','🪡','👗','🧤','🌸','🌀'][PRODUCTS.indexOf(p)]}
+      </div>
+      <div class="pcard-b">
+        <div class="pw-row"><div class="pav">${p.wav}</div><div><div class="pw-name">${p.wname}</div><div class="pw-loc">${p.wloc}</div></div></div>
+        <div class="pname">${p.name}</div>
+        <div class="pdesc">${p.desc}</div>
+        <div class="pfoot">
+          <div><div class="pprice">${p.price}</div><div class="pusd">${p.usd}</div></div>
+          <button class="padd" onclick="addToCart('${p.name}')">Add to Cart</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+renderProducts();
+function filterProducts(btn,f){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(f);
+}
+
+/* ===== IMPACT COUNTER ===== */
+const IMPACT_DATA=[
+  {id:'ic1',target:47200,suffix:'+',label:''},
+  {id:'ic2',target:138,suffix:'',label:''},
+  {id:'ic3',target:840,suffix:'',label:''},
+  {id:'ic4',target:285,suffix:'%',label:''},
+];
+const CHART_DATA=[
+  {label:'Banarasi Silk',trad:8200,ll:42000,pct:85},
+  {label:'Kanjeevaram Silk',trad:9800,ll:51000,pct:90},
+  {label:'Pashmina',trad:12000,ll:58000,pct:94},
+  {label:'Pochampally Ikat',trad:5400,ll:24000,pct:80},
+  {label:'Jamdani',trad:6200,ll:28000,pct:78},
+];
+document.getElementById('chart-rows').innerHTML=CHART_DATA.map(r=>`
+  <div class="crow">
+    <div class="crow-lbl">${r.label}</div>
+    <div class="cbar-w"><div class="cbar" data-w="${r.pct}"></div></div>
+    <div class="crow-v">₹${(r.ll/1000).toFixed(0)}k</div>
+  </div>`).join('');
+
+let counted=false;
+function animateCounters(){
+  if(counted)return;counted=true;
+  IMPACT_DATA.forEach(d=>{
+    const el=document.getElementById(d.id);
+    let start=0,dur=1800,step=dur/60;
+    const inc=d.target/60;
+    const t=setInterval(()=>{
+      start+=inc;
+      if(start>=d.target){start=d.target;clearInterval(t);}
+      el.textContent=Math.floor(start).toLocaleString('en-IN')+(d.suffix||'');
+    },step);
+  });
+  document.querySelectorAll('.cbar').forEach(b=>{
+    b.style.width=b.dataset.w+'%';
+  });
+}
+const impactObs=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting)animateCounters();
+},{threshold:.3});
+impactObs.observe(document.getElementById('impact-sec'));
+
+/* ===== WEAVERS GRID ===== */
+const WEAVERS=[
+  {name:'Radha Devi',loc:'Varanasi, Uttar Pradesh',craft:'Banarasi Silk Weaving',story:'Started weaving at 14, Radha now runs a micro-loom unit with 4 other women in her neighbourhood. LoomLink helped her export to 8 countries.',banner:'wb1',av:'👩',before:8,after:42,rise:'425%'},
+  {name:'Krishnaswamy Iyer',loc:'Kanchipuram, Tamil Nadu',craft:'Kanjeevaram Silk',story:'A 3rd generation silk weaver, Krishnaswamy was earning ₹9,800/month before LoomLink. Today a single Kanjeevaram saree sells for ₹8,500 — at his price.',banner:'wb2',av:'👨',before:10,after:51,rise:'410%'},
+  {name:'Fatima Khatoon',loc:'Murshidabad, West Bengal',craft:'Jamdani UNESCO Craft',story:'Fatima weaves Jamdani, a UNESCO intangible heritage. She now teaches 12 women in her village while managing 40+ active orders on LoomLink.',banner:'wb3',av:'👩',before:6,after:28,rise:'367%'},
+];
+document.getElementById('wgrid').innerHTML=WEAVERS.map(w=>`
+  <div class="wcard">
+    <div class="wbanner ${w.banner}"></div>
+    <div class="wavatar">${w.av}</div>
+    <div class="wbody">
+      <div class="wname">${w.name}</div>
+      <div class="wloc">📍 ${w.loc}</div>
+      <div class="wcraft">🎨 ${w.craft}</div>
+      <div class="wstory">${w.story}</div>
+      <div class="wincome">
+        <div class="winc-ttl">Monthly Income (₹ thousands)</div>
+        <div class="winc-bars">
+          <div class="wib"><div class="wib-bar wib-before" style="height:${w.before*3}px"></div><div class="wib-lbl">₹${w.before}k</div></div>
+          <div class="wib"><div class="wib-bar wib-after" style="height:${w.after*3}px"></div><div class="wib-lbl">₹${w.after}k</div></div>
+        </div>
+        <div style="display:flex;gap:12px;font-size:10px;color:var(--mid);margin-top:6px">
+          <span><span style="display:inline-block;width:10px;height:10px;background:var(--beige);border-radius:2px;margin-right:3px"></span>Before</span>
+          <span><span style="display:inline-block;width:10px;height:10px;background:var(--teal);border-radius:2px;margin-right:3px"></span>With LoomLink</span>
+        </div>
+        <div class="winc-note">↑ ${w.rise} income increase</div>
+      </div>
+    </div>
+    <div class="wfoot">
+      <button class="wfbtn" onclick="showToast('Following ${w.name}!')">Follow Weaver</button>
+      <button class="wvbtn" onclick="showToast('Viewing ${w.name}\\'s shop...')">View Shop</button>
+    </div>
+  </div>`).join('');
+
+/* ===== FEATURES GRID ===== */
+const FEATURES=[
+  {icon:'🌐',title:'15-Language Platform',desc:'Full UI in Hindi, Tamil, Telugu, Bengali, Kannada, Marathi, Gujarati, Punjabi, Urdu and 6 more. Weavers list using voice-to-text in their own language.'},
+  {icon:'🤖',title:'AI Style Recommender',desc:'Claude-powered recommendations match your taste profile to thousands of weaves. Upload a photo of your outfit, get fabric suggestions.'},
+  {icon:'🏷️',title:'Transparent Pricing',desc:'Every listing shows the weaver\'s exact earnings. No hidden fees. You pay ₹4,800 → Weaver gets ₹3,840. Simple.'},
+  {icon:'📜',title:'GI & Handloom Mark',desc:'Every product verified against official GI Tag and India Handloom Brand databases. Fake products are impossible to list.'},
+  {icon:'📹',title:'Live Weaver Streams',desc:'Watch your product being woven in real-time. Weavers stream from their looms weekly. Commission a custom piece live.'},
+  {icon:'🎁',title:'Adopt-a-Weaver Program',desc:'Monthly patron subscriptions support a specific weaver family. Get first-access to their new collections and a personal thank-you video.'},
+  {icon:'📱',title:'Offline Mobile App',desc:'Works without internet in remote weaver villages. Weavers photograph, list, and manage orders on 2G networks.'},
+  {icon:'🔄',title:'Bulk & B2B Ordering',desc:'Retailers, designers, and exporters place bulk orders with MOQ as low as 10 pieces. Net-30 terms available for verified businesses.'},
+  {icon:'🛡️',title:'Authenticity NFT Certificate',desc:'Each purchase comes with a blockchain-anchored certificate. Scan it anytime to verify your product\'s weaver, village, and loom date.'},
+  {icon:'💳',title:'Pay Your Way',desc:'UPI, cards, wallets, net banking, PayPal, Stripe, Klarna BNPL, crypto. 47 currencies accepted at live rates.'},
+  {icon:'♻️',title:'Eco-Certified Products',desc:'Filter by natural dyes, organic cotton, and zero-chemical processes. Every eco-badge is third-party verified.'},
+  {icon:'📊',title:'Weaver Dashboard',desc:'Real-time sales, earnings, order status, and customer messages — in the weaver\'s own language. No smartphone skills needed.'},
+];
+document.getElementById('fgrid').innerHTML=FEATURES.map(f=>`
+  <div class="ffcard"><span class="fficon">${f.icon}</span><div class="fftitle">${f.title}</div><div class="ffdesc">${f.desc}</div></div>`).join('');
+
+/* ===== TESTIMONIALS ===== */
+const TESTS=[
+  {text:'I was earning ₹7,000 a month selling through an agent who took 60%. Today I earn ₹38,000 selling to buyers in Germany and Japan. LoomLink changed my family\'s life.',name:'Radha Devi',role:'Banarasi weaver, Varanasi · 3 yrs on LoomLink',av:'👩',type:'tw',tlbl:'WEAVER'},
+  {text:'I ordered a Pashmina shawl for my mother\'s birthday. It arrived in Tokyo in 4 days with a hand-signed certificate. The quality was extraordinary, and I loved that I could see exactly who made it.',name:'Yuki Tanaka',role:'Buyer in Tokyo, Japan',av:'🇯🇵',type:'tb',tlbl:'BUYER'},
+  {text:'We source 40% of our boutique\'s Indian textile inventory through LoomLink. The wholesale portal, direct weaver contact, and export documentation make it genuinely easier than working with agents.',name:'Claire Martin',role:'Boutique owner, Paris · Bulk buyer',av:'🇫🇷',type:'tb',tlbl:'BUYER'},
+  {text:'Maine kabhi socha nahi tha ki meri Jamdani saree Berlin mein bikegi. LoomLink ke saath mujhe ₹42,000 ek mahine mein mili — pehle sirf ₹6,200 milte the.',name:'Fatima Khatoon',role:'Jamdani weaver, Murshidabad, WB',av:'👩',type:'tw',tlbl:'WEAVER'},
+  {text:'The authenticity NFT certificate convinced my corporate gift buyer to order 200 Pochampally dupattas. No other platform offers this level of provenance verification.',name:'Arjun Mehta',role:'Export House, Hyderabad · B2B client',av:'👨',type:'tb',tlbl:'BUYER'},
+  {text:'I joined LoomLink after my son set it up on my phone. Now I ship 15–20 orders a month to UK, USA and Australia. My daughter doesn\'t have to go to the city for work anymore.',name:'Krishnaswamy Iyer',role:'Kanjeevaram weaver, Kanchipuram · 62 yrs old',av:'👴',type:'tw',tlbl:'WEAVER'},
+];
+document.getElementById('tgrid').innerHTML=TESTS.map(t=>`
+  <div class="tcard">
+    <div class="tqmark">"</div>
+    <div class="ttext">${t.text}</div>
+    <div class="tperson">
+      <div class="tav">${t.av}</div>
+      <div><div class="tname">${t.name}</div><div class="trole">${t.role}</div></div>
+      <span class="ttype ${t.type}">${t.tlbl}</span>
+    </div>
+  </div>`).join('');
+
+/* ===== CART ===== */
+let cartCount=0;
+function addToCart(name){
+  cartCount++;
+  document.getElementById('cbadge').textContent=cartCount;
+  showToast(`🛒 "${name}" added to cart!`);
+}
+function toggleCart(){showToast('Cart: '+cartCount+' item(s) — ₹'+[4800,1200,8500][cartCount%3]+' total');}
+
+/* ===== TOAST ===== */
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.1});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
